@@ -71,8 +71,8 @@ const faq = [
   ["Pourquoi demander des photos et un questionnaire ?", ["Parce que vos photos montrent certaines choses et que vos habitudes, vos objectifs et votre ressenti en racontent d’autres.", "SkinView utilise les deux pour construire une recommandation réellement personnalisée."]],
   ["Et si quelque chose n’est pas clair sur mes photos ?", ["Nous ne forçons pas les conclusions.", "Ce qui n’est pas suffisamment visible n’est pas présenté comme une certitude."]],
   ["SkinView remplace-t-il un dermatologue ?", ["Non.", "SkinView fournit des recommandations cosmétiques personnalisées. Il ne pose pas de diagnostic médical et ne remplace pas un professionnel de santé."]],
-  ["Mes données sont-elles confidentielles ?", ["Réponse à compléter."]],
-  ["Combien de temps faut-il pour recevoir mon rapport ?", ["Réponse à compléter."]],
+  ["Mes données sont-elles confidentielles ?", ["Oui. Vos photos servent uniquement à votre analyse.", "Nous en gardons seulement une miniature pendant 1 mois, pour pouvoir vous répondre en cas de souci, puis elle est supprimée. Elles ne sont utilisées pour rien d’autre et ne sont pas conservées sans raison."]],
+  ["Combien de temps faut-il pour recevoir mon rapport ?", ["24 h ouvrées au maximum, souvent moins.", "Votre rapport vous est envoyé par e-mail."]],
   ["Que vais-je recevoir à la fin ?", ["Un rapport complet : vos priorités, une stratégie expliquée, une routine complète, les fréquences d’utilisation et les produits retenus."]],
   ["Puis-je refaire une analyse plus tard ?", ["Oui. L’offre SkinView Suivi inclut une nouvelle analyse dans les 6 mois, à partir de nouvelles photos, avec un comparatif avant / après et une routine réadaptée."]],
 ] as const;
