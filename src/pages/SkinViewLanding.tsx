@@ -104,22 +104,35 @@ function Header({ onStart }: { onStart: () => void }) {
 }
 
 const analysisParams = ["Type de peau", "Pores", "Sensibilité", "Ridules sous les yeux", "Pattes-d’oie", "Poches", "Rides du front", "Rides intersourcilières", "Rougeurs", "Taches", "Imperfections", "Grains de beauté", "Pores des joues", "Pores du front", "Pores du menton", "Pores du nez", "Points noirs", "Teint", "Âge cutané", "Cernes", "Paupière gauche", "Paupière droite", "Sillons nasogéniens", "Comédons fermés", "Pores joue gauche", "Pores joue droite"];
-// Positions sur la photo (en % de l’image), converties pour un cadre 390 × 660 en object-fit: cover.
+// Positions des zones sur la photo, en % de l’image (1000 × 1500), relevées sur une grille.
+const HERO_IMAGE = { width: 1000, height: 1500, focusY: 0.4 };
 const analysisSpots = [
-  { x: 38, y: 12, label: "Taches de rousseur", value: "Intensité 64 %", side: "r" },
-  { x: 75, y: 20, label: "Pores du front", value: "Intensité 38 %", side: "l" },
-  { x: 28, y: 50, label: "Ridules sous les yeux", value: "Intensité 22 %", side: "r" },
-  { x: 82, y: 44, label: "Cernes", value: "Intensité 46 %", side: "l" },
-  { x: 42, y: 58, label: "Taches", value: "Intensité 41 %", side: "r" },
-  { x: 80, y: 66, label: "Pores des joues", value: "Intensité 57 %", side: "l" },
-  { x: 20, y: 72, label: "Teint", value: "Clair, uniforme", side: "r" },
-  { x: 90, y: 72, label: "Brillance", value: "Intensité 33 %", side: "l" },
-].map((spot) => ({ ...spot, left: ((spot.x / 100) * 440.1 - 25.05) / 3.9 }));
+  { x: 13, y: 13, label: "Taches de rousseur", value: "Intensité 64 %", side: "r" },
+  { x: 80, y: 19, label: "Pores du front", value: "Intensité 38 %", side: "l" },
+  { x: 29, y: 46, label: "Ridules", value: "Intensité 22 %", side: "r" },
+  { x: 76, y: 53, label: "Cernes", value: "Intensité 46 %", side: "l" },
+  { x: 27, y: 61, label: "Taches", value: "Intensité 41 %", side: "r" },
+  { x: 85, y: 64, label: "Pores des joues", value: "Intensité 57 %", side: "l" },
+  { x: 18, y: 77, label: "Teint", value: "Clair, uniforme", side: "r" },
+  { x: 92, y: 72, label: "Brillance", value: "Intensité 33 %", side: "l" },
+];
 const CYCLE = 160;
 
 function HeroAnalysis() {
   const [tick, setTick] = useState(95);
+  const [box, setBox] = useState({ width: 390, height: 580 });
   const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return undefined;
+    const measure = () => { if (element.clientWidth && element.clientHeight) setBox({ width: element.clientWidth, height: element.clientHeight }); };
+    measure();
+    if (!("ResizeObserver" in window)) return undefined;
+    const resize = new ResizeObserver(measure);
+    resize.observe(element);
+    return () => resize.disconnect();
+  }, []);
 
   useEffect(() => {
     const element = ref.current;
@@ -143,8 +156,14 @@ function HeroAnalysis() {
       <img src={heroImage} alt="Deux visages en gros plan, une peau claire à taches de rousseur et une peau foncée, analysés point par point" />
       <span className="sv-analysis-scan" style={{ top: `${Math.min(100, (tick / 12) * 100)}%`, opacity: tick < 13 ? 1 : 0 }} aria-hidden="true" />
       {analysisSpots.map((spot, index) => {
+        // Même calcul que object-fit: cover, pour que chaque point tombe sur la bonne zone quelle que soit la taille de l’écran.
+        const scale = Math.max(box.width / HERO_IMAGE.width, box.height / HERO_IMAGE.height);
+        const shownWidth = HERO_IMAGE.width * scale, shownHeight = HERO_IMAGE.height * scale;
+        const left = (spot.x / 100) * shownWidth - (shownWidth - box.width) / 2;
+        const top = (spot.y / 100) * shownHeight - (shownHeight - box.height) * HERO_IMAGE.focusY;
+        if (top < 44 || top > box.height - 112 || left < 8 || left > box.width - 8) return null;
         const on = tick >= 10 + index * 6 && tick < 128;
-        return <span key={spot.label} className={`sv-tag sv-tag-${spot.side}${on ? " is-on" : ""}`} style={{ left: `${spot.left}%`, top: `${spot.y}%` }} aria-hidden="true">
+        return <span key={spot.label} className={`sv-tag sv-tag-${spot.side}${on ? " is-on" : ""}`} style={{ left: `${left.toFixed(0)}px`, top: `${top.toFixed(0)}px` }} aria-hidden="true">
           <span className="sv-tag-box"><b>{spot.label}</b><small>{spot.value}</small></span>
         </span>;
       })}
@@ -187,7 +206,7 @@ function StickyCta({ onStart }: { onStart: () => void }) {
 
   return <div className={`sv-sticky${hidden ? " is-hidden" : ""}`} aria-hidden={hidden}>
     <button type="button" className="sv-btn" onClick={onStart} tabIndex={hidden ? -1 : 0}>Commencer mon analyse<span aria-hidden="true">→</span></button>
-    <p>Dès 39&nbsp;€ · rapport en 24&nbsp;h ouvrées</p>
+    <p>26 points analysés · dès 39&nbsp;€ · rapport en 24&nbsp;h</p>
   </div>;
 }
 
