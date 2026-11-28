@@ -13,9 +13,7 @@ import { Link } from "react-router-dom";
 import { useDiagnostic } from "@/context/DiagnosticContext";
 import logo from "@/assets/landing/logo.png";
 import heroImage from "@/assets/landing/hero.jpg";
-import stepPhotos from "@/assets/landing/step-photos.jpg";
-import stepQuestionnaire from "@/assets/landing/step-questionnaire.jpg";
-import stepReport from "@/assets/landing/step-report.jpg";
+import stepFace from "@/assets/landing/step-face.jpg";
 import skinDetail from "@/assets/landing/skin-detail.jpg";
 import report01 from "@/assets/landing/rapport/01-cover.jpg";
 import report02 from "@/assets/landing/rapport/02-glance.jpg";
@@ -274,7 +272,20 @@ export default function SkinViewLanding() {
 
       <AnalysisBand />
 
-      <section className="sv-section" id="fonctionnement"><h2>Comment ça marche&nbsp;?</h2><p className="sv-lead">Quelques minutes pour nous aider à comprendre votre peau, vos habitudes et vos objectifs.</p><ol className="sv-steps"><li><div className="sv-step-photo"><img src={stepPhotos} alt="" /><b>1</b></div><div><h3>Vous partagez vos photos</h3><p>Quelques photos permettent d’observer votre peau sous différents angles.</p></div></li><li><div className="sv-step-photo"><img src={stepQuestionnaire} alt="" /><b>2</b></div><div><h3>Vous répondez à un questionnaire</h3><p>Vos habitudes, vos objectifs, votre routine actuelle et votre ressenti donnent le contexte nécessaire à l’analyse.</p></div></li><li><div className="sv-step-photo"><img src={stepReport} alt="" /><b>3</b></div><div><h3>Vous recevez votre analyse complète</h3><p>Découvrez vos priorités, votre stratégie, votre routine et les produits retenus pour votre peau.</p></div></li></ol><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-script">Simple aujourd’hui,<span>une peau plus sereine demain.</span></p></section>
+      <section className="sv-section" id="fonctionnement"><h2>Comment ça marche&nbsp;?</h2><p className="sv-lead">Cinq minutes de votre côté. Une analyse complète du nôtre.</p><ol className="sv-steps">
+        <li>
+          <div className="sv-step-visual" aria-hidden="true"><div className="sv-mini sv-mini-photo"><img src={stepFace} alt="" /><span className="sv-mini-oval" /><span className="sv-mini-top">Vue 3/4</span><span className="sv-mini-check">Lumière et cadrage vérifiés</span></div></div>
+          <span className="sv-step-no">1</span><h3>Deux photos, guidées pas à pas</h3><p>Une de face, une de trois quarts. L’appareil vous guide pour la lumière et le cadrage, et chaque photo est vérifiée avant d’aller plus loin.</p>
+        </li>
+        <li>
+          <div className="sv-step-visual" aria-hidden="true"><div className="sv-mini sv-mini-quiz"><span className="sv-mini-progress"><i /></span><b>Comment décririez-vous votre peau au quotidien&nbsp;?</b><span>Elle tiraille souvent et manque de confort</span><span className="is-on">Elle brille surtout sur la zone T</span><span>Elle réagit facilement, avec rougeurs ou picotements</span></div></div>
+          <span className="sv-step-no">2</span><h3>Quelques questions sur votre quotidien</h3><p>Votre ressenti, vos habitudes, votre routine actuelle et vos objectifs&nbsp;: tout ce que les photos ne montrent pas.</p>
+        </li>
+        <li>
+          <div className="sv-step-visual" aria-hidden="true"><div className="sv-mini sv-mini-report"><img src={report02} alt="" /></div></div>
+          <span className="sv-step-no">3</span><h3>Votre rapport et votre routine sur mesure</h3><p>Votre peau lue sur 26 points, vos priorités, et une routine matin et soir où chaque produit est expliqué. Le tout reçu par e-mail.</p>
+        </li>
+      </ol><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-script">Simple aujourd’hui,<span>une peau plus sereine demain.</span></p></section>
 
       <section className="sv-section sv-report" id="rapport"><h2>Voyez exactement ce que vous recevez</h2><p className="sv-lead">Un vrai rapport SkinView, écran par écran : votre peau, vos priorités, votre stratégie, votre routine et les produits retenus.</p><ReportPhone /><div className="sv-trust sv-report-trust"><Search aria-hidden="true" /><div><h3>Pas de conclusions forcées</h3><p>Si un élément n’est pas suffisamment visible sur vos photos, il n’est pas présenté comme une certitude.</p></div></div></section>
 
