@@ -235,6 +235,8 @@
 .sv-sticky p { margin-top: 6px; color: var(--sv-body); font-size: 12px; text-align: center; }
 .sv-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important; }
 .sv-page [id] { scroll-margin-top: 84px; }
+.sv-cta-note { margin-top: 8px; color: var(--sv-body); font: italic 15px/1.3 var(--sv-serif); text-align: center; }
+.sv-final .sv-cta-note, .sv-story-end .sv-cta-note { color: inherit; opacity: .85; }
 @media (min-width: 700px) {
   .sv-page { box-shadow: 0 0 35px rgba(44, 37, 33, .08); }
 }

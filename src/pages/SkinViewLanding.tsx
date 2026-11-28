@@ -206,7 +206,7 @@ function StickyCta({ onStart }: { onStart: () => void }) {
 
   return <div className={`sv-sticky${hidden ? " is-hidden" : ""}`} aria-hidden={hidden}>
     <button type="button" className="sv-btn" onClick={onStart} tabIndex={hidden ? -1 : 0}>Commencer mon analyse<span aria-hidden="true">→</span></button>
-    <p>26 points analysés · dès 39&nbsp;€ · rapport en 24&nbsp;h</p>
+    <p>et recevoir ma routine skincare sur mesure · dès 39&nbsp;€</p>
   </div>;
 }
 
@@ -303,7 +303,7 @@ export default function SkinViewLanding() {
         <HeroAnalysis />
         <h1>26 points analysés.<br /><em>Une seule routine&nbsp;: la vôtre.</em></h1>
         <p className="sv-lead">Pores, rougeurs, taches, ridules&nbsp;: votre peau est lue zone par zone, avec un niveau de détail que l’œil seul ne voit pas. De là naît une routine sur mesure, où chaque produit a sa raison d’être.</p>
-        <div data-cta-zone><Cta onClick={start}>Commencer mon analyse</Cta></div>
+        <div data-cta-zone><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-cta-note">et recevoir ma routine skincare sur mesure</p></div>
         <p className="sv-price-line">À partir de 39&nbsp;€ · aucun produit vendu</p>
         <button type="button" className="sv-link" onClick={() => document.getElementById("rapport")?.scrollIntoView({ behavior: "smooth" })}>Voir un exemple de rapport</button>
         <Perks />
@@ -325,14 +325,14 @@ export default function SkinViewLanding() {
           <div className="sv-step-visual" aria-hidden="true"><div className="sv-mini sv-mini-report"><img src={report02} alt="" /></div></div>
           <span className="sv-step-no">3</span><h3>Votre rapport et votre routine sur mesure</h3><p>Votre peau lue sur 26 points, vos priorités, et une routine matin et soir où chaque produit est expliqué. Le tout reçu par e-mail.</p>
         </li>
-      </ol><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-script">Simple aujourd’hui,<span>une peau plus sereine demain.</span></p></section>
+      </ol><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-cta-note">et recevoir ma routine skincare sur mesure</p><p className="sv-script">Simple aujourd’hui,<span>une peau plus sereine demain.</span></p></section>
 
       <section className="sv-section sv-report" id="rapport"><h2>Voyez exactement ce que vous recevez</h2><p className="sv-lead">Un vrai rapport SkinView, écran par écran : votre peau, vos priorités, votre stratégie, votre routine et les produits retenus.</p><ReportPhone /><div className="sv-trust sv-report-trust"><Search aria-hidden="true" /><div><h3>Pas de conclusions forcées</h3><p>Si un élément n’est pas suffisamment visible sur vos photos, il n’est pas présenté comme une certitude.</p></div></div></section>
 
       <section className="sv-section" id="tarifs" data-cta-zone><h2>Choisissez votre analyse SkinView</h2><div className="sv-plans"><article className="sv-plan"><h3>Analyse SkinView</h3><p className="sv-price">39&nbsp;€</p><p className="sv-tagline">Une analyse complète, une fois.</p><ul><li>Analyse personnalisée</li><li>Rapport complet</li><li>Priorités et stratégie</li><li>Routine matin et soir</li><li>Produits recommandés</li><li>Conseils d’utilisation et fréquences</li></ul><Cta onClick={start}>Commencer mon analyse</Cta></article><article className="sv-plan sv-plan-alt"><span className="sv-badge">LE PLUS COMPLET</span><h3>SkinView Suivi</h3><p className="sv-price">59&nbsp;€</p><p className="sv-tagline">Deux analyses complètes, et la preuve de ce qui a changé.</p><p className="sv-saving">Moins cher que deux analyses séparées (78&nbsp;€), avec en plus le comparatif avant&nbsp;/&nbsp;après.</p><ol className="sv-timeline"><li><b>Aujourd’hui</b><span>Votre analyse complète et votre routine sur mesure.</span></li><li><b>Les mois suivants</b><span>Vous suivez votre routine. Votre peau évolue&nbsp;: saisons, rythme de vie, effet des soins.</span></li><li><b>Dans les 6 mois</b><span>Nouvelles photos, nouvelle analyse et comparatif avant&nbsp;/&nbsp;après, zone par zone.</span></li><li><b>Votre routine réajustée</b><span>On garde ce qui marche, on retire ce qui ne sert plus, on ajuste les fréquences.</span></li></ol><div className="sv-why"><strong>Pourquoi c’est utile</strong><p>La routine idéale pour votre peau d’aujourd’hui ne le sera pas forcément dans 6 mois. Le suivi vous évite de garder des produits dont votre peau n’a plus besoin, et vous montre enfin ce que votre routine a vraiment changé.</p></div><Cta onClick={startSuivi}>Choisir le suivi</Cta><p className="sv-extra">Seulement 20&nbsp;€ de plus que l’analyse seule.</p></article></div></section>
 
       <section className="sv-section sv-faq" id="faq"><h2>Questions fréquentes</h2><div className="sv-faq-list">{faq.map(([question, answers], index) => <details key={question} open={index === 0}><summary>{question}</summary><div className="sv-answer">{answers.map((answer) => <p key={answer} className={answer === "Réponse à compléter." ? "sv-todo" : undefined}>{answer}</p>)}</div></details>)}</div></section>
-      <section className="sv-final" data-cta-zone><p>Comprenez votre peau avant votre prochain achat.</p><Cta onClick={start}>Commencer mon analyse</Cta></section>
+      <section className="sv-final" data-cta-zone><p>Comprenez votre peau avant votre prochain achat.</p><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-cta-note">et recevoir ma routine skincare sur mesure</p></section>
     </main>
     <footer className="sv-footer"><Link to="/notre-histoire">Notre histoire</Link><br />SkinView est une aide skincare cosmétique non médicale.<br />Le rapport ne remplace pas l’avis d’un professionnel de santé.</footer>
     <StickyCta onStart={start} />
