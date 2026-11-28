@@ -14,6 +14,7 @@
   --sv-sans: "Jost", -apple-system, "Helvetica Neue", Arial, sans-serif;
   min-height: 100vh;
   max-width: 430px;
+  padding-top: 72px;
   margin: 0 auto;
   overflow: hidden;
   overflow: clip;
@@ -30,22 +31,28 @@
 .sv-page :focus-visible { outline: 2px solid var(--sv-terra); outline-offset: 3px; }
 
 .sv-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 50%;
   z-index: 30;
+  width: 100%;
+  max-width: 430px;
+  transform: translateX(-50%);
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 66px;
-  padding: 12px 20px;
+  height: 72px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--sv-line);
   background: rgba(251, 248, 244, .95);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 .sv-brand { display: block; border: 0; padding: 0; background: none; color: var(--sv-ink); text-align: left; cursor: pointer; }
 .sv-brand img { width: auto; height: 38px; }
-.sv-brand small { display: block; margin: -2px 0 0 47px; font: 9.5px var(--sv-serif); }
-.sv-burger { display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: none; color: var(--sv-ink); cursor: pointer; }
+.sv-brand small { display: block; margin: -1px 0 0 47px; font: 12.5px/1.2 var(--sv-serif); letter-spacing: .01em; }
+.sv-burger { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -6px; border: 0; background: none; color: var(--sv-ink); cursor: pointer; }
 .sv-burger svg { width: 25px; height: 25px; stroke-width: 1.4; }
 .sv-menu { position: absolute; top: 100%; left: 0; right: 0; display: grid; gap: 5px; padding: 14px 20px 18px; border-top: 1px solid var(--sv-line); background: rgba(251, 248, 244, .98); box-shadow: 0 12px 30px rgba(44, 37, 33, .08); }
 .sv-menu > button:not(.sv-btn) { border: 0; padding: 10px 0; background: none; color: var(--sv-ink); text-align: left; font: 16px var(--sv-serif); cursor: pointer; }
@@ -227,6 +234,7 @@
 .sv-sticky .sv-btn { min-height: 50px; margin-top: 0; padding: 14px 20px; }
 .sv-sticky p { margin-top: 6px; color: var(--sv-body); font-size: 12px; text-align: center; }
 .sv-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important; }
+.sv-page [id] { scroll-margin-top: 84px; }
 @media (min-width: 700px) {
   .sv-page { box-shadow: 0 0 35px rgba(44, 37, 33, .08); }
 }
