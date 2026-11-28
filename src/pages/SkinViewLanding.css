@@ -221,6 +221,11 @@
 .sv-mini-quiz > span:not(.sv-mini-progress) { padding: 8px 9px; border: 1px solid var(--sv-line); border-radius: 8px; background: var(--sv-paper); color: var(--sv-body); font-size: 10.5px; line-height: 1.3; }
 .sv-mini-quiz > span.is-on { border-color: var(--sv-terra); background: var(--sv-tint); color: var(--sv-terra-dark); }
 .sv-mini-report img { width: 100%; }
+.sv-sticky { position: fixed; z-index: 40; left: 50%; bottom: 0; width: 100%; max-width: 430px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--sv-line); background: rgba(251, 248, 244, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transform: translateX(-50%); transition: transform .3s ease, opacity .3s ease; }
+.sv-sticky.is-hidden { opacity: 0; pointer-events: none; transform: translate(-50%, 100%); }
+.sv-sticky .sv-btn { min-height: 50px; margin-top: 0; padding: 14px 20px; }
+.sv-sticky p { margin-top: 6px; color: var(--sv-body); font-size: 12px; text-align: center; }
+.sv-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important; }
 @media (min-width: 700px) {
   .sv-page { box-shadow: 0 0 35px rgba(44, 37, 33, .08); }
 }
