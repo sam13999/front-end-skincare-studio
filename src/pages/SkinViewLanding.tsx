@@ -307,7 +307,7 @@ export default function SkinViewLanding() {
         <p className="sv-price-line">À partir de 39&nbsp;€ · aucun produit vendu</p>
         <button type="button" className="sv-link" onClick={() => document.getElementById("rapport")?.scrollIntoView({ behavior: "smooth" })}>Voir un exemple de rapport</button>
         <Perks />
-        <p className="sv-script">Moins d’essais.<span>Plus de certitudes.</span></p>
+        
       </section>
 
       <AnalysisBand />
@@ -325,7 +325,7 @@ export default function SkinViewLanding() {
           <div className="sv-step-visual" aria-hidden="true"><div className="sv-mini sv-mini-report"><img src={report02} alt="" /></div></div>
           <span className="sv-step-no">3</span><h3>Votre rapport et votre routine sur mesure</h3><p>Votre peau lue sur 26 points, vos priorités, et une routine matin et soir où chaque produit est expliqué. Le tout reçu par e-mail.</p>
         </li>
-      </ol><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-cta-note">et recevoir ma routine skincare sur mesure</p><p className="sv-script">Simple aujourd’hui,<span>une peau plus sereine demain.</span></p></section>
+      </ol><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-cta-note">et recevoir ma routine skincare sur mesure</p></section>
 
       <section className="sv-section sv-report" id="rapport"><h2>Voyez exactement ce que vous recevez</h2><p className="sv-lead">Un vrai rapport SkinView, écran par écran : votre peau, vos priorités, votre stratégie, votre routine et les produits retenus.</p><ReportPhone /><div className="sv-trust sv-report-trust"><Search aria-hidden="true" /><div><h3>Pas de conclusions forcées</h3><p>Si un élément n’est pas suffisamment visible sur vos photos, il n’est pas présenté comme une certitude.</p></div></div></section>
 
