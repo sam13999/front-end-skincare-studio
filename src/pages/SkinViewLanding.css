@@ -16,6 +16,7 @@
   max-width: 430px;
   margin: 0 auto;
   overflow: hidden;
+  overflow: clip;
   background: var(--sv-bg);
   color: var(--sv-ink);
   font-family: var(--sv-sans);
