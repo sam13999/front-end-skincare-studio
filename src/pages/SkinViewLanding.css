@@ -14,8 +14,10 @@
   --sv-sans: "Jost", -apple-system, "Helvetica Neue", Arial, sans-serif;
   min-height: 100vh;
   max-width: 430px;
+  padding-top: 72px;
   margin: 0 auto;
   overflow: hidden;
+  overflow: clip;
   background: var(--sv-bg);
   color: var(--sv-ink);
   font-family: var(--sv-sans);
@@ -29,22 +31,28 @@
 .sv-page :focus-visible { outline: 2px solid var(--sv-terra); outline-offset: 3px; }
 
 .sv-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 50%;
   z-index: 30;
+  width: 100%;
+  max-width: 430px;
+  transform: translateX(-50%);
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 66px;
-  padding: 12px 20px;
+  height: 72px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--sv-line);
   background: rgba(251, 248, 244, .95);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
 .sv-brand { display: block; border: 0; padding: 0; background: none; color: var(--sv-ink); text-align: left; cursor: pointer; }
 .sv-brand img { width: auto; height: 38px; }
-.sv-brand small { display: block; margin: -2px 0 0 47px; font: 9.5px var(--sv-serif); }
-.sv-burger { display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: none; color: var(--sv-ink); cursor: pointer; }
+.sv-brand small { display: block; margin: -1px 0 0 47px; font: 12.5px/1.2 var(--sv-serif); letter-spacing: .01em; }
+.sv-burger { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -6px; border: 0; background: none; color: var(--sv-ink); cursor: pointer; }
 .sv-burger svg { width: 25px; height: 25px; stroke-width: 1.4; }
 .sv-menu { position: absolute; top: 100%; left: 0; right: 0; display: grid; gap: 5px; padding: 14px 20px 18px; border-top: 1px solid var(--sv-line); background: rgba(251, 248, 244, .98); box-shadow: 0 12px 30px rgba(44, 37, 33, .08); }
 .sv-menu > button:not(.sv-btn) { border: 0; padding: 10px 0; background: none; color: var(--sv-ink); text-align: left; font: 16px var(--sv-serif); cursor: pointer; }
@@ -52,9 +60,9 @@
 .sv-menu .sv-btn { margin-top: 5px; }
 
 .sv-hero { padding: 0 22px 30px; }
-.sv-analysis { position: relative; margin: 0 -22px 28px; aspect-ratio: 390 / 660; overflow: hidden; background: #3a2d28; }
+.sv-analysis { position: relative; height: 580px; height: clamp(430px, calc(100svh - 172px), 660px); margin: 0 -22px 28px; overflow: hidden; background: #3a2d28; }
 .sv-analysis-zoom { position: absolute; inset: 0; transform-origin: 45% 45%; animation: sv-kb 16s ease-in-out infinite alternate; }
-.sv-analysis-zoom > img { width: 100%; height: 100%; object-fit: cover; }
+.sv-analysis-zoom > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .sv-analysis-zoom::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(34, 24, 20, .42) 0%, rgba(34, 24, 20, .26) 40%, rgba(34, 24, 20, .3) 65%, rgba(34, 24, 20, .72) 100%); }
 @keyframes sv-kb { from { transform: scale(1); } to { transform: scale(1.06); } }
 .sv-analysis-scan { position: absolute; z-index: 2; left: 0; right: 0; height: 1px; background: rgba(255, 255, 255, .85); box-shadow: 0 0 14px 2px rgba(255, 255, 255, .55); transition: opacity .4s; }
@@ -114,8 +122,6 @@
 .sv-perks i { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 8px; border: 1.5px solid var(--sv-terra); border-radius: 50%; color: var(--sv-terra); font-style: normal; }
 .sv-perks i svg { width: 22px; height: 22px; stroke-width: 1.4; }
 .sv-perks i span { font-size: 27px; line-height: 1; transform: translateY(-2px); }
-.sv-script { margin-top: 30px; color: var(--sv-terra); font: 40px/1 "Mrs Saint Delafield", "Snell Roundhand", "Segoe Script", cursive; text-align: center; transform: rotate(-5deg); }
-.sv-script span { display: block; padding-left: 70px; }
 
 .sv-section { padding: 36px 22px; }
 .sv-section h2 { font-size: 31px; line-height: 1.1; letter-spacing: -.01em; }
@@ -221,6 +227,14 @@
 .sv-mini-quiz > span:not(.sv-mini-progress) { padding: 8px 9px; border: 1px solid var(--sv-line); border-radius: 8px; background: var(--sv-paper); color: var(--sv-body); font-size: 10.5px; line-height: 1.3; }
 .sv-mini-quiz > span.is-on { border-color: var(--sv-terra); background: var(--sv-tint); color: var(--sv-terra-dark); }
 .sv-mini-report img { width: 100%; }
+.sv-sticky { position: fixed; z-index: 40; left: 50%; bottom: 0; width: 100%; max-width: 430px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--sv-line); background: rgba(251, 248, 244, .92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transform: translateX(-50%); transition: transform .3s ease, opacity .3s ease; }
+.sv-sticky.is-hidden { opacity: 0; pointer-events: none; transform: translate(-50%, 100%); }
+.sv-sticky .sv-btn { min-height: 50px; margin-top: 0; padding: 14px 20px; }
+.sv-sticky p { margin-top: 6px; color: var(--sv-body); font-size: 12px; text-align: center; }
+.sv-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important; }
+.sv-page [id] { scroll-margin-top: 84px; }
+.sv-cta-note { margin-top: 8px; color: var(--sv-body); font: italic 15px/1.3 var(--sv-serif); text-align: center; }
+.sv-final .sv-cta-note, .sv-story-end .sv-cta-note { color: inherit; opacity: .85; }
 @media (min-width: 700px) {
   .sv-page { box-shadow: 0 0 35px rgba(44, 37, 33, .08); }
 }

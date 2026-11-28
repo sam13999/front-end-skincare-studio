@@ -104,22 +104,35 @@ function Header({ onStart }: { onStart: () => void }) {
 }
 
 const analysisParams = ["Type de peau", "Pores", "Sensibilité", "Ridules sous les yeux", "Pattes-d’oie", "Poches", "Rides du front", "Rides intersourcilières", "Rougeurs", "Taches", "Imperfections", "Grains de beauté", "Pores des joues", "Pores du front", "Pores du menton", "Pores du nez", "Points noirs", "Teint", "Âge cutané", "Cernes", "Paupière gauche", "Paupière droite", "Sillons nasogéniens", "Comédons fermés", "Pores joue gauche", "Pores joue droite"];
-// Positions sur la photo (en % de l’image), converties pour un cadre 390 × 660 en object-fit: cover.
+// Positions des zones sur la photo, en % de l’image (1000 × 1500), relevées sur une grille.
+const HERO_IMAGE = { width: 1000, height: 1500, focusY: 0.4 };
 const analysisSpots = [
-  { x: 38, y: 12, label: "Taches de rousseur", value: "Intensité 64 %", side: "r" },
-  { x: 75, y: 20, label: "Pores du front", value: "Intensité 38 %", side: "l" },
-  { x: 28, y: 50, label: "Ridules sous les yeux", value: "Intensité 22 %", side: "r" },
-  { x: 82, y: 44, label: "Cernes", value: "Intensité 46 %", side: "l" },
-  { x: 42, y: 58, label: "Taches", value: "Intensité 41 %", side: "r" },
-  { x: 80, y: 66, label: "Pores des joues", value: "Intensité 57 %", side: "l" },
-  { x: 20, y: 72, label: "Teint", value: "Clair, uniforme", side: "r" },
-  { x: 90, y: 72, label: "Brillance", value: "Intensité 33 %", side: "l" },
-].map((spot) => ({ ...spot, left: ((spot.x / 100) * 440.1 - 25.05) / 3.9 }));
+  { x: 13, y: 13, label: "Taches de rousseur", value: "Intensité 64 %", side: "r" },
+  { x: 80, y: 19, label: "Pores du front", value: "Intensité 38 %", side: "l" },
+  { x: 29, y: 46, label: "Ridules", value: "Intensité 22 %", side: "r" },
+  { x: 76, y: 53, label: "Cernes", value: "Intensité 46 %", side: "l" },
+  { x: 27, y: 61, label: "Taches", value: "Intensité 41 %", side: "r" },
+  { x: 85, y: 64, label: "Pores des joues", value: "Intensité 57 %", side: "l" },
+  { x: 18, y: 77, label: "Teint", value: "Clair, uniforme", side: "r" },
+  { x: 92, y: 72, label: "Brillance", value: "Intensité 33 %", side: "l" },
+];
 const CYCLE = 160;
 
 function HeroAnalysis() {
   const [tick, setTick] = useState(95);
+  const [box, setBox] = useState({ width: 390, height: 580 });
   const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return undefined;
+    const measure = () => { if (element.clientWidth && element.clientHeight) setBox({ width: element.clientWidth, height: element.clientHeight }); };
+    measure();
+    if (!("ResizeObserver" in window)) return undefined;
+    const resize = new ResizeObserver(measure);
+    resize.observe(element);
+    return () => resize.disconnect();
+  }, []);
 
   useEffect(() => {
     const element = ref.current;
@@ -143,8 +156,14 @@ function HeroAnalysis() {
       <img src={heroImage} alt="Deux visages en gros plan, une peau claire à taches de rousseur et une peau foncée, analysés point par point" />
       <span className="sv-analysis-scan" style={{ top: `${Math.min(100, (tick / 12) * 100)}%`, opacity: tick < 13 ? 1 : 0 }} aria-hidden="true" />
       {analysisSpots.map((spot, index) => {
+        // Même calcul que object-fit: cover, pour que chaque point tombe sur la bonne zone quelle que soit la taille de l’écran.
+        const scale = Math.max(box.width / HERO_IMAGE.width, box.height / HERO_IMAGE.height);
+        const shownWidth = HERO_IMAGE.width * scale, shownHeight = HERO_IMAGE.height * scale;
+        const left = (spot.x / 100) * shownWidth - (shownWidth - box.width) / 2;
+        const top = (spot.y / 100) * shownHeight - (shownHeight - box.height) * HERO_IMAGE.focusY;
+        if (top < 44 || top > box.height - 112 || left < 8 || left > box.width - 8) return null;
         const on = tick >= 10 + index * 6 && tick < 128;
-        return <span key={spot.label} className={`sv-tag sv-tag-${spot.side}${on ? " is-on" : ""}`} style={{ left: `${spot.left}%`, top: `${spot.y}%` }} aria-hidden="true">
+        return <span key={spot.label} className={`sv-tag sv-tag-${spot.side}${on ? " is-on" : ""}`} style={{ left: `${left.toFixed(0)}px`, top: `${top.toFixed(0)}px` }} aria-hidden="true">
           <span className="sv-tag-box"><b>{spot.label}</b><small>{spot.value}</small></span>
         </span>;
       })}
@@ -168,6 +187,27 @@ function AnalysisBand() {
     <ul className="sv-visually-hidden">{analysisParams.map((item) => <li key={item}>{item}</li>)}</ul>
     {rows.map((row, index) => <div className={`sv-band-row${index ? " is-reverse" : ""}`} key={index} aria-hidden="true">{[...row, ...row].map((item, position) => <span key={`${item}-${position}`}>{item}</span>)}</div>)}
   </section>;
+}
+
+function StickyCta({ onStart }: { onStart: () => void }) {
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const zones = Array.from(document.querySelectorAll("[data-cta-zone]"));
+    if (!zones.length || !("IntersectionObserver" in window)) return undefined;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
+      setHidden(visible.size > 0);
+    }, { rootMargin: "0px 0px -90px 0px", threshold: 0 });
+    zones.forEach((zone) => observer.observe(zone));
+    return () => observer.disconnect();
+  }, []);
+
+  return <div className={`sv-sticky${hidden ? " is-hidden" : ""}`} aria-hidden={hidden}>
+    <button type="button" className="sv-btn" onClick={onStart} tabIndex={hidden ? -1 : 0}>Commencer mon analyse<span aria-hidden="true">→</span></button>
+    <p>et recevoir ma routine skincare sur mesure · dès 39&nbsp;€</p>
+  </div>;
 }
 
 function ReportPhone() {
@@ -263,11 +303,11 @@ export default function SkinViewLanding() {
         <HeroAnalysis />
         <h1>26 points analysés.<br /><em>Une seule routine&nbsp;: la vôtre.</em></h1>
         <p className="sv-lead">Pores, rougeurs, taches, ridules&nbsp;: votre peau est lue zone par zone, avec un niveau de détail que l’œil seul ne voit pas. De là naît une routine sur mesure, où chaque produit a sa raison d’être.</p>
-        <Cta onClick={start}>Commencer mon analyse</Cta>
+        <div data-cta-zone><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-cta-note">et recevoir ma routine skincare sur mesure</p></div>
         <p className="sv-price-line">À partir de 39&nbsp;€ · aucun produit vendu</p>
         <button type="button" className="sv-link" onClick={() => document.getElementById("rapport")?.scrollIntoView({ behavior: "smooth" })}>Voir un exemple de rapport</button>
         <Perks />
-        <p className="sv-script">Moins d’essais.<span>Plus de certitudes.</span></p>
+        
       </section>
 
       <AnalysisBand />
@@ -285,15 +325,16 @@ export default function SkinViewLanding() {
           <div className="sv-step-visual" aria-hidden="true"><div className="sv-mini sv-mini-report"><img src={report02} alt="" /></div></div>
           <span className="sv-step-no">3</span><h3>Votre rapport et votre routine sur mesure</h3><p>Votre peau lue sur 26 points, vos priorités, et une routine matin et soir où chaque produit est expliqué. Le tout reçu par e-mail.</p>
         </li>
-      </ol><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-script">Simple aujourd’hui,<span>une peau plus sereine demain.</span></p></section>
+      </ol><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-cta-note">et recevoir ma routine skincare sur mesure</p></section>
 
       <section className="sv-section sv-report" id="rapport"><h2>Voyez exactement ce que vous recevez</h2><p className="sv-lead">Un vrai rapport SkinView, écran par écran : votre peau, vos priorités, votre stratégie, votre routine et les produits retenus.</p><ReportPhone /><div className="sv-trust sv-report-trust"><Search aria-hidden="true" /><div><h3>Pas de conclusions forcées</h3><p>Si un élément n’est pas suffisamment visible sur vos photos, il n’est pas présenté comme une certitude.</p></div></div></section>
 
-      <section className="sv-section" id="tarifs"><h2>Choisissez votre analyse SkinView</h2><div className="sv-plans"><article className="sv-plan"><h3>Analyse SkinView</h3><p className="sv-price">39&nbsp;€</p><p className="sv-tagline">Une analyse complète, une fois.</p><ul><li>Analyse personnalisée</li><li>Rapport complet</li><li>Priorités et stratégie</li><li>Routine matin et soir</li><li>Produits recommandés</li><li>Conseils d’utilisation et fréquences</li></ul><Cta onClick={start}>Commencer mon analyse</Cta></article><article className="sv-plan sv-plan-alt"><span className="sv-badge">LE PLUS COMPLET</span><h3>SkinView Suivi</h3><p className="sv-price">59&nbsp;€</p><p className="sv-tagline">Deux analyses complètes, et la preuve de ce qui a changé.</p><p className="sv-saving">Moins cher que deux analyses séparées (78&nbsp;€), avec en plus le comparatif avant&nbsp;/&nbsp;après.</p><ol className="sv-timeline"><li><b>Aujourd’hui</b><span>Votre analyse complète et votre routine sur mesure.</span></li><li><b>Les mois suivants</b><span>Vous suivez votre routine. Votre peau évolue&nbsp;: saisons, rythme de vie, effet des soins.</span></li><li><b>Dans les 6 mois</b><span>Nouvelles photos, nouvelle analyse et comparatif avant&nbsp;/&nbsp;après, zone par zone.</span></li><li><b>Votre routine réajustée</b><span>On garde ce qui marche, on retire ce qui ne sert plus, on ajuste les fréquences.</span></li></ol><div className="sv-why"><strong>Pourquoi c’est utile</strong><p>La routine idéale pour votre peau d’aujourd’hui ne le sera pas forcément dans 6 mois. Le suivi vous évite de garder des produits dont votre peau n’a plus besoin, et vous montre enfin ce que votre routine a vraiment changé.</p></div><Cta onClick={startSuivi}>Choisir le suivi</Cta><p className="sv-extra">Seulement 20&nbsp;€ de plus que l’analyse seule.</p></article></div></section>
+      <section className="sv-section" id="tarifs" data-cta-zone><h2>Choisissez votre analyse SkinView</h2><div className="sv-plans"><article className="sv-plan"><h3>Analyse SkinView</h3><p className="sv-price">39&nbsp;€</p><p className="sv-tagline">Une analyse complète, une fois.</p><ul><li>Analyse personnalisée</li><li>Rapport complet</li><li>Priorités et stratégie</li><li>Routine matin et soir</li><li>Produits recommandés</li><li>Conseils d’utilisation et fréquences</li></ul><Cta onClick={start}>Commencer mon analyse</Cta></article><article className="sv-plan sv-plan-alt"><span className="sv-badge">LE PLUS COMPLET</span><h3>SkinView Suivi</h3><p className="sv-price">59&nbsp;€</p><p className="sv-tagline">Deux analyses complètes, et la preuve de ce qui a changé.</p><p className="sv-saving">Moins cher que deux analyses séparées (78&nbsp;€), avec en plus le comparatif avant&nbsp;/&nbsp;après.</p><ol className="sv-timeline"><li><b>Aujourd’hui</b><span>Votre analyse complète et votre routine sur mesure.</span></li><li><b>Les mois suivants</b><span>Vous suivez votre routine. Votre peau évolue&nbsp;: saisons, rythme de vie, effet des soins.</span></li><li><b>Dans les 6 mois</b><span>Nouvelles photos, nouvelle analyse et comparatif avant&nbsp;/&nbsp;après, zone par zone.</span></li><li><b>Votre routine réajustée</b><span>On garde ce qui marche, on retire ce qui ne sert plus, on ajuste les fréquences.</span></li></ol><div className="sv-why"><strong>Pourquoi c’est utile</strong><p>La routine idéale pour votre peau d’aujourd’hui ne le sera pas forcément dans 6 mois. Le suivi vous évite de garder des produits dont votre peau n’a plus besoin, et vous montre enfin ce que votre routine a vraiment changé.</p></div><Cta onClick={startSuivi}>Choisir le suivi</Cta><p className="sv-extra">Seulement 20&nbsp;€ de plus que l’analyse seule.</p></article></div></section>
 
       <section className="sv-section sv-faq" id="faq"><h2>Questions fréquentes</h2><div className="sv-faq-list">{faq.map(([question, answers], index) => <details key={question} open={index === 0}><summary>{question}</summary><div className="sv-answer">{answers.map((answer) => <p key={answer} className={answer === "Réponse à compléter." ? "sv-todo" : undefined}>{answer}</p>)}</div></details>)}</div></section>
-      <section className="sv-final"><p>Comprenez votre peau avant votre prochain achat.</p><Cta onClick={start}>Commencer mon analyse</Cta></section>
+      <section className="sv-final" data-cta-zone><p>Comprenez votre peau avant votre prochain achat.</p><Cta onClick={start}>Commencer mon analyse</Cta><p className="sv-cta-note">et recevoir ma routine skincare sur mesure</p></section>
     </main>
     <footer className="sv-footer"><Link to="/notre-histoire">Notre histoire</Link><br />SkinView est une aide skincare cosmétique non médicale.<br />Le rapport ne remplace pas l’avis d’un professionnel de santé.</footer>
+    <StickyCta onStart={start} />
   </div>;
 }
