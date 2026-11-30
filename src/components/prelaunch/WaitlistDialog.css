@@ -1,0 +1,51 @@
+.sv-wait-backdrop {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(44, 37, 33, .45);
+  animation: sv-wait-fade .2s ease-out both;
+}
+.sv-wait {
+  position: relative; width: 100%; max-width: 460px;
+  padding: 34px 24px calc(28px + env(safe-area-inset-bottom));
+  border-radius: 18px 18px 0 0;
+  background: #fbf8f4; color: #2c2521;
+  font-family: "Jost", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  box-shadow: 0 -12px 40px rgba(44, 37, 33, .18);
+  animation: sv-wait-up .28s ease-out both;
+}
+@media (min-width: 640px) {
+  .sv-wait-backdrop { align-items: center; padding: 24px; }
+  .sv-wait { border-radius: 18px; padding-bottom: 30px; }
+}
+.sv-wait-close {
+  position: absolute; top: 10px; right: 12px; width: 40px; height: 40px;
+  border: 0; background: none; color: #8c8079; font-size: 28px; line-height: 1; cursor: pointer;
+}
+.sv-wait-kicker {
+  color: #a05a45; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+}
+.sv-wait h2 {
+  margin-top: 8px; font-family: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  font-size: 28px; font-weight: 400; line-height: 1.15;
+}
+.sv-wait-text { margin-top: 12px; color: #5f564f; font-size: 15.5px; line-height: 1.55; }
+.sv-wait form { margin-top: 20px; }
+.sv-wait-label { display: block; margin-bottom: 6px; color: #5f564f; font-size: 13px; }
+.sv-wait input {
+  width: 100%; min-height: 52px; padding: 0 16px;
+  border: 1px solid rgba(44, 37, 33, .2); border-radius: 6px;
+  background: #fff; color: #2c2521; font: 400 16px "Jost", -apple-system, sans-serif;
+}
+.sv-wait input:focus { outline: 2px solid #a05a45; outline-offset: 1px; border-color: transparent; }
+.sv-wait-error { margin-top: 8px; color: #87452f; font-size: 13.5px; }
+.sv-wait-btn {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 16px;
+  border: 0; border-radius: 6px; background: #a05a45; color: #fff;
+  font: 400 17px/1 "Jost", -apple-system, sans-serif; cursor: pointer; transition: background .2s;
+}
+.sv-wait-btn:hover { background: #87452f; }
+.sv-wait-btn:disabled { opacity: .7; cursor: default; }
+.sv-wait-note { margin-top: 12px; color: #8c8079; font-size: 12px; text-align: center; }
+@keyframes sv-wait-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sv-wait-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sv-wait, .sv-wait-backdrop { animation: none; } }

@@ -42,4 +42,18 @@ test.describe("vitrine SkinView", () => {
     await expect(page).toHaveTitle(/Notre histoire/);
     await page.screenshot({ path: testInfo.outputPath("notre-histoire.png"), fullPage: true });
   });
+
+  test("pré-lancement : liste d'attente à la place de l'analyse", async ({ page }, testInfo) => {
+    await page.route("**/v1/waitlist", (route) => route.fulfill({ json: { ok: true } }));
+    await page.goto("/");
+    await page.getByRole("button", { name: /Commencer mon analyse/ }).first().click();
+    const dialog = page.getByRole("dialog", { name: "Ouverture avant Noël" });
+    await expect(dialog).toBeVisible();
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: testInfo.outputPath("prelancement-attente.png") });
+    await dialog.getByLabel("Votre e-mail").fill("lea@exemple.fr");
+    await dialog.getByRole("button", { name: "Me prévenir de l’ouverture" }).click();
+    await expect(dialog).toContainText("C’est noté");
+    await page.screenshot({ path: testInfo.outputPath("prelancement-merci.png") });
+  });
 });

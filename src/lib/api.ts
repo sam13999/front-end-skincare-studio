@@ -256,3 +256,15 @@ export async function downloadClientReport(sessionId: string): Promise<Blob> {
   return response.blob();
 }
 
+
+export async function joinWaitlist(email: string, source = "site"): Promise<void> {
+  const response = await fetchWithTimeout(`${API_BASE_URL}/v1/waitlist`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, source }),
+  }, REQUEST_TIMEOUT_MS);
+  if (!response.ok) {
+    const body = await response.json().catch(() => null) as { detail?: { message?: string } } | null;
+    throw new Error(body?.detail?.message || "Une erreur est survenue. Merci de réessayer.");
+  }
+}
