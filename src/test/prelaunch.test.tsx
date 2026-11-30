@@ -37,7 +37,9 @@ describe("mode pré-lancement", () => {
     const fetchMock = vi.spyOn(window, "fetch").mockResolvedValue(new Response(JSON.stringify({ ok: true })));
     renderLanding(true);
 
-    fireEvent.click(screen.getAllByRole("button", { name: /Commencer mon analyse/ })[0]);
+    expect(screen.queryByRole("button", { name: /Commencer mon analyse/ })).not.toBeInTheDocument();
+    expect(screen.getAllByText("Lancement avant Noël").length).toBeGreaterThan(0);
+    fireEvent.click(screen.getAllByRole("button", { name: /Recevoir mon code promo valable pour le lancement/ })[0]);
     const dialog = screen.getByRole("dialog", { name: "Ouverture avant Noël" });
     expect(dialog).toBeInTheDocument();
     expect(screen.queryByText("flux-analyse")).not.toBeInTheDocument();

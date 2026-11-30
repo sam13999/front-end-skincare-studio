@@ -12,6 +12,10 @@ export const SITE_EN_PRELANCEMENT = true;
 // Titre affiché dans la fenêtre d'attente.
 export const MESSAGE_OUVERTURE = "Ouverture avant Noël";
 
+// Texte des boutons d'analyse pendant le pré-lancement, et petite ligne dessous.
+export const BOUTON_PRELANCEMENT = "Recevoir mon code promo valable pour le lancement";
+export const NOTE_PRELANCEMENT = "Lancement avant Noël";
+
 // Avantage promis aux inscrites de la liste d'attente.
 export const AVANTAGE_LISTE = "un code de -25 % sur votre analyse";
 
