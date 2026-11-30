@@ -7,7 +7,7 @@ import SkinViewLanding from "./SkinViewLanding";
 function renderLanding() {
   return render(
     <MemoryRouter>
-      <DiagnosticProvider>
+      <DiagnosticProvider prelaunch={false}>
         <SkinViewLanding />
       </DiagnosticProvider>
     </MemoryRouter>,
