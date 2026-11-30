@@ -46,9 +46,11 @@ test.describe("vitrine SkinView", () => {
   test("pré-lancement : liste d'attente à la place de l'analyse", async ({ page }, testInfo) => {
     await page.route("**/v1/waitlist", (route) => route.fulfill({ json: { ok: true } }));
     await page.goto("/");
-    await page.getByRole("button", { name: /Commencer mon analyse/ }).first().click();
+    await expect(page.getByRole("button", { name: /Commencer mon analyse/ })).toHaveCount(0);
+    await page.getByRole("button", { name: /Recevoir mon code promo valable pour le lancement/ }).first().click();
     const dialog = page.getByRole("dialog", { name: "Ouverture avant Noël" });
     await expect(dialog).toBeVisible();
+    await expect(dialog.getByLabel("Votre e-mail")).not.toBeFocused();
     await page.waitForTimeout(400);
     await page.screenshot({ path: testInfo.outputPath("prelancement-attente.png") });
     await dialog.getByLabel("Votre e-mail").fill("lea@exemple.fr");

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useDiagnostic } from "@/context/DiagnosticContext";
+import { useDiagnostic, useStartLabels } from "@/context/DiagnosticContext";
 import logo from "@/assets/landing/logo.png";
 import "./SkinViewLanding.css";
 import "./NotreHistoire.css";
@@ -11,6 +11,7 @@ const DESCRIPTION =
 
 export default function NotreHistoire() {
   const { open } = useDiagnostic();
+  const labels = useStartLabels();
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -87,8 +88,8 @@ export default function NotreHistoire() {
         <section className="sv-story-end">
           <p className="sv-story-closing">SkinView, au départ, c’est une histoire de couple, quelques crèmes achetées au hasard et un mari qui a refusé de lâcher son idée.</p>
           <p className="sv-story-question">Et si nous pouvions vous éviter, à vous aussi, d’acheter votre prochaine crème au hasard&nbsp;?</p>
-          <button type="button" className="sv-btn" onClick={() => open("analyse")}>Commencer mon analyse<span aria-hidden="true">→</span></button>
-          <p className="sv-cta-note">et recevoir ma routine skincare sur mesure</p>
+          <button type="button" className="sv-btn" onClick={() => open("analyse")}>{labels.start}<span aria-hidden="true">→</span></button>
+          <p className="sv-cta-note">{labels.note}</p>
           <Link className="sv-link" to="/">Découvrir SkinView</Link>
         </section>
       </main>

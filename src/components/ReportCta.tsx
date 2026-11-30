@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useDiagnostic } from "@/context/DiagnosticContext";
+import { BOUTON_PRELANCEMENT } from "@/config/lancement";
 import { ArrowRight } from "lucide-react";
 
 interface ReportCtaProps {
@@ -19,7 +20,7 @@ export const ReportCta = ({
   showArrow = false,
   className = "",
 }: ReportCtaProps) => {
-  const { open } = useDiagnostic();
+  const { open, locked } = useDiagnostic();
   return (
     <div className={`flex w-full flex-col items-center gap-2.5 ${className}`}>
       <Button
@@ -28,7 +29,7 @@ export const ReportCta = ({
         onClick={() => open("analyse")}
         className="group relative h-14 min-h-14 w-full whitespace-normal px-5 py-3 text-center text-[14px] leading-tight"
       >
-        <span>{label}</span>
+        <span>{locked ? BOUTON_PRELANCEMENT : label}</span>
         {showArrow && (
           <ArrowRight className="absolute right-5 h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         )}

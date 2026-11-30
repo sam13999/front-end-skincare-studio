@@ -1,4 +1,4 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { AVANTAGE_LISTE, MESSAGE_OUVERTURE } from "@/config/lancement";
 import { joinWaitlist } from "@/lib/api";
 import "./WaitlistDialog.css";
@@ -11,10 +11,8 @@ export default function WaitlistDialog({ onClose }: WaitlistDialogProps) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    inputRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
@@ -70,7 +68,6 @@ export default function WaitlistDialog({ onClose }: WaitlistDialogProps) {
             <form onSubmit={submit} noValidate>
               <label className="sv-wait-label" htmlFor="sv-wait-email">Votre e-mail</label>
               <input
-                ref={inputRef}
                 id="sv-wait-email"
                 type="email"
                 inputMode="email"
