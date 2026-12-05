@@ -2,7 +2,7 @@ import { createContext, useContext, useState, ReactNode } from "react";
 import DiagnosticFlow from "@/components/diagnostic/DiagnosticFlow";
 import WaitlistDialog from "@/components/prelaunch/WaitlistDialog";
 import { BOUTON_PRELANCEMENT, NOTE_PRELANCEMENT, SITE_EN_PRELANCEMENT } from "@/config/lancement";
-import { isAnalysisLocked } from "@/lib/prelaunch";
+import { directWaitlistSource, isAnalysisLocked } from "@/lib/prelaunch";
 import type { Offer } from "@/lib/api";
 
 interface DiagnosticContextValue {
@@ -23,8 +23,9 @@ interface DiagnosticProviderProps {
 
 export const DiagnosticProvider = ({ children, prelaunch = SITE_EN_PRELANCEMENT }: DiagnosticProviderProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [waitlistOpen, setWaitlistOpen] = useState(false);
   const [locked] = useState(() => isAnalysisLocked(prelaunch));
+  // Lien direct (?liste=tiktok) : la fenêtre d'inscription s'ouvre dès l'arrivée.
+  const [waitlistOpen, setWaitlistOpen] = useState(() => locked && directWaitlistSource() !== "");
   const [offer, setOffer] = useState<Offer>("analyse");
   const open = (chosen?: Offer) => {
     if (locked) {

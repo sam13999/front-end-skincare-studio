@@ -64,3 +64,35 @@ describe("mode pré-lancement", () => {
     expect(screen.queryByRole("dialog", { name: "Ouverture avant Noël" })).not.toBeInTheDocument();
   });
 });
+
+describe("lien direct vers la liste d'attente", () => {
+  afterEach(() => {
+    sessionStorage.clear();
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("ouvre la fenêtre dès l'arrivée et envoie la source du lien", async () => {
+    window.history.replaceState(null, "", "/?liste=TikTok_Bio!");
+    const fetchMock = vi.spyOn(window, "fetch").mockResolvedValue(new Response(JSON.stringify({ ok: true })));
+    renderLanding(true);
+
+    const field = await screen.findByRole("textbox");
+    fireEvent.change(field, { target: { value: "lea@exemple.fr" } });
+    fireEvent.submit(field.closest("form")!);
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    const body = JSON.parse(String(fetchMock.mock.calls[0][1]?.body));
+    expect(body).toEqual({ email: "lea@exemple.fr", source: "tiktok_bio" });
+  });
+
+  it("n'ouvre rien sans le paramètre, et la source reste « site »", () => {
+    renderLanding(true);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("n'ouvre rien une fois le site lancé", () => {
+    window.history.replaceState(null, "", "/?liste=tiktok");
+    renderLanding(false);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+});

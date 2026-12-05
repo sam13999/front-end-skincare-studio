@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { AVANTAGE_LISTE, MESSAGE_OUVERTURE } from "@/config/lancement";
 import { joinWaitlist } from "@/lib/api";
+import { waitlistSource } from "@/lib/prelaunch";
 import "./WaitlistDialog.css";
 
 interface WaitlistDialogProps {
@@ -35,7 +36,7 @@ export default function WaitlistDialog({ onClose }: WaitlistDialogProps) {
     setError(null);
     setState("sending");
     try {
-      await joinWaitlist(value);
+      await joinWaitlist(value, waitlistSource());
       setState("done");
     } catch (err) {
       setState("idle");
