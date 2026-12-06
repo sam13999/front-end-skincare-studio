@@ -248,3 +248,6 @@
 .sv-gift > p:not(.sv-gift-kicker) { margin: 10px 0 0; color: var(--sv-body); font-size: 15px; line-height: 1.5; }
 .sv-btn-outline { border: 1px solid var(--sv-terra); background: transparent; color: var(--sv-terra-dark); }
 .sv-btn-outline:hover { background: var(--sv-terra-pale); }
+.sv-gift-hero { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 12px; border: 1px solid var(--sv-terra); border-radius: 6px; color: var(--sv-terra-dark); font-size: 16px; text-decoration: none; }
+.sv-gift-hero svg { width: 18px; height: 18px; }
+.sv-gift-hero:hover { background: var(--sv-terra-pale); }

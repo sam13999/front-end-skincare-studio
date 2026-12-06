@@ -8,6 +8,7 @@ import {
   Search,
   Scale,
   X,
+  Gift,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useDiagnostic, useStartLabels } from "@/context/DiagnosticContext";
@@ -308,6 +309,7 @@ export default function SkinViewLanding() {
         <p className="sv-lead">Pores, rougeurs, taches, ridules&nbsp;: votre peau est lue zone par zone, avec un niveau de détail que l’œil seul ne voit pas. De là naît une routine sur mesure, où chaque produit a sa raison d’être.</p>
         <div data-cta-zone><Cta onClick={start}>{labels.start}</Cta><p className="sv-cta-note">{labels.note}</p></div>
         <p className="sv-price-line">À partir de 39&nbsp;€ · aucun produit vendu</p>
+        <Link to="/carte-cadeau" className="sv-gift-hero"><Gift aria-hidden="true" />Offrir SkinView à Noël</Link>
         <button type="button" className="sv-link" onClick={() => document.getElementById("rapport")?.scrollIntoView({ behavior: "smooth" })}>Voir un exemple de rapport</button>
         <Perks />
         
