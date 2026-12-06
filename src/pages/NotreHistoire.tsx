@@ -94,7 +94,7 @@ export default function NotreHistoire() {
         </section>
       </main>
 
-      <footer className="sv-footer">SkinView est une aide skincare cosmétique non médicale.<br />Le rapport ne remplace pas l’avis d’un professionnel de santé.</footer>
+      <footer className="sv-footer"><Link to="/">Accueil</Link> · <Link to="/mentions-legales">Mentions légales</Link> · <Link to="/cgv">CGV</Link> · <Link to="/confidentialite">Confidentialité</Link> · <a href="mailto:contact@skinview.fr">contact@skinview.fr</a><br />SkinView est une aide skincare cosmétique non médicale.<br />Le rapport ne remplace pas l’avis d’un professionnel de santé.</footer>
     </div>
   );
 }
