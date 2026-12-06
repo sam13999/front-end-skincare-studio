@@ -7,7 +7,7 @@ type Section = { title: string; blocks: Block[] };
 
 const EDITOR = "Samir Kessai, entrepreneur individuel (EI), nom commercial SkinView";
 const ADDRESS = "213 chemin vicinal de Morgiou, 13009 Marseille, France";
-const UPDATED = "10 décembre 2026";
+const UPDATED = "6 décembre 2026";
 const MEDIATOR =
   "Le médiateur de la consommation de SkinView est en cours de désignation. Ses coordonnées seront publiées ici prochainement. En attendant, toute réclamation peut être adressée à contact@skinview.fr.";
 

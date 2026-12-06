@@ -10,7 +10,8 @@
 //  les boutons « Commencer mon analyse » et la carte cadeau s'ouvrent seuls.
 //  Pour ouvrir plus tôt : remplacer la ligne par  export const SITE_EN_PRELANCEMENT = false;
 export const DATE_OUVERTURE = new Date("2026-12-10T00:00:00+01:00");
-export const SITE_EN_PRELANCEMENT = Date.now() < DATE_OUVERTURE.getTime();
+// Site ouvert à la vente depuis le 6 décembre 2026 (liste d’attente retirée).
+export const SITE_EN_PRELANCEMENT = false;
 
 // Titre affiché dans la fenêtre d'attente.
 export const MESSAGE_OUVERTURE = "Ouverture avant Noël";
