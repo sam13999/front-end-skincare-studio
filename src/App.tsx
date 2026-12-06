@@ -10,6 +10,7 @@ import NotreCombat from "./pages/NotreCombat.tsx";
 import NotreHistoire from "./pages/NotreHistoire.tsx";
 import RapportPersonnalise from "./pages/RapportPersonnalise.tsx";
 import Tarif from "./pages/Tarif.tsx";
+import { Cgv, Confidentialite, MentionsLegales } from "./pages/Legal.tsx";
 import AdminPage from "./pages/Admin.tsx";
 import { PaiementAnnule, PaiementConfirme } from "./pages/Paiement.tsx";
 import RoutineTiktok from "./pages/seo/RoutineTiktok.tsx";
@@ -51,6 +52,9 @@ const App = () => (
             <Route path="/notre-histoire" element={<NotreHistoire />} />
             <Route path="/rapport-skincare-personnalise" element={<RapportPersonnalise />} />
             <Route path="/tarif" element={<Tarif />} />
+            <Route path="/mentions-legales" element={<MentionsLegales />} />
+            <Route path="/cgv" element={<Cgv />} />
+            <Route path="/confidentialite" element={<Confidentialite />} />
             <Route path="/paiement-confirme" element={<PaiementConfirme />} />
             <Route path="/paiement-annule" element={<PaiementAnnule />} />
             <Route path="/routine-skincare-tiktok" element={<RoutineTiktok />} />

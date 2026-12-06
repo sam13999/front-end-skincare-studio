@@ -47,6 +47,12 @@ const SiteFooter = () => (
         <p className="font-sans text-[9px] leading-[1.5] text-white/45">
           Les photos servent uniquement à générer votre rapport. SkinView est un service de conseil cosmétique et ne remplace pas un avis médical. Sans affiliation à une marque.
         </p>
+        <nav aria-label="Informations légales" className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-sans text-[10px] text-white/60">
+          <Link className="hover:text-white" to="/mentions-legales">Mentions légales</Link>
+          <Link className="hover:text-white" to="/cgv">CGV</Link>
+          <Link className="hover:text-white" to="/confidentialite">Confidentialité</Link>
+          <a className="hover:text-white" href="mailto:contact@skinview.fr">contact@skinview.fr</a>
+        </nav>
         <p className="mt-3 text-center font-sans text-[9px] tracking-wide text-white/35">
           © {new Date().getFullYear()} SkinView — L’analyse au service de votre routine
         </p>

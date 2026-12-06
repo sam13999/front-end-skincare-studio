@@ -337,7 +337,7 @@ export default function SkinViewLanding() {
       <section className="sv-section sv-faq" id="faq"><h2>Questions fréquentes</h2><div className="sv-faq-list">{faq.map(([question, answers], index) => <details key={question} open={index === 0}><summary>{question}</summary><div className="sv-answer">{answers.map((answer) => <p key={answer} className={answer === "Réponse à compléter." ? "sv-todo" : undefined}>{answer}</p>)}</div></details>)}</div></section>
       <section className="sv-final" data-cta-zone><p>Comprenez votre peau avant votre prochain achat.</p><Cta onClick={start}>{labels.start}</Cta><p className="sv-cta-note">{labels.note}</p></section>
     </main>
-    <footer className="sv-footer"><Link to="/notre-histoire">Notre histoire</Link><br />SkinView est une aide skincare cosmétique non médicale.<br />Le rapport ne remplace pas l’avis d’un professionnel de santé.</footer>
+    <footer className="sv-footer"><Link to="/notre-histoire">Notre histoire</Link> · <Link to="/mentions-legales">Mentions légales</Link> · <Link to="/cgv">CGV</Link> · <Link to="/confidentialite">Confidentialité</Link> · <a href="mailto:contact@skinview.fr">contact@skinview.fr</a><br />SkinView est une aide skincare cosmétique non médicale.<br />Le rapport ne remplace pas l’avis d’un professionnel de santé.</footer>
     <StickyCta onStart={start} />
   </div>;
 }
