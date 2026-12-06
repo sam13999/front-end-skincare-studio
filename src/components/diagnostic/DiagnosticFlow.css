@@ -363,3 +363,13 @@
 .svd-photo-recheck { display: grid; gap: 12px; padding: 15px; border: 1px solid #d9a497; border-radius: 8px; background: #fbefea; color: var(--svd-ink); font-size: 14px; line-height: 1.45; }
 .svd-photo-recheck p { margin: 0; }
 .svd-photo-recheck-item { display: grid; gap: 8px; }
+
+/* Consentements avant validation */
+.svd-delay-note { margin: -6px 2px 0; color: var(--svd-body); font-size: 13px; line-height: 1.45; }
+.svd-consents { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.svd-consents legend { margin-bottom: 10px; padding: 0; }
+.svd-consent { display: flex; align-items: flex-start; gap: 11px; color: var(--svd-body); font-size: 13.5px; line-height: 1.45; cursor: pointer; }
+.svd-consent input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--svd-terra); cursor: pointer; }
+.svd-consent a { color: var(--svd-terra-dark); text-decoration: underline; text-underline-offset: 2px; }
+.svd-consents:disabled .svd-consent { opacity: .6; cursor: default; }
+.svd-primary:disabled:not([aria-busy="true"]) { opacity: .45; }

@@ -3,6 +3,15 @@ import { DiagnosticData, getVisibleQuestions } from "./types";
 import { Loader2, Pencil } from "lucide-react";
 import { OFFERS, checkPromo, formatEuros, type Offer, type PhotoCheckResponse, type PromoCheckResponse } from "@/lib/api";
 
+type ConsentKey = "photos" | "cgv" | "execution" | "majorite";
+const CONSENT_KEYS: ConsentKey[] = ["photos", "cgv", "execution", "majorite"];
+
+const legalHref = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
+const LegalLink = ({ path, children }: { path: string; children: string }) => (
+  <a href={legalHref(path)} target="_blank" rel="noopener noreferrer">{children}</a>
+);
+
 interface SummaryStepProps {
   data: DiagnosticData;
   onGoToStep: (step: number) => void;
@@ -38,6 +47,13 @@ export const SummaryStep = ({
   const [promo, setPromo] = useState<PromoCheckResponse | null>(null);
   const [promoError, setPromoError] = useState<string | null>(null);
   const [checkingPromo, setCheckingPromo] = useState(false);
+  const [consents, setConsents] = useState<Record<ConsentKey, boolean>>({
+    photos: false,
+    cgv: false,
+    execution: false,
+    majorite: false,
+  });
+  const allConsentsGiven = CONSENT_KEYS.every((key) => consents[key]);
 
   const basePrice = OFFERS[offer].price;
   const percent = promo?.percent ?? 0;
@@ -216,7 +232,34 @@ export const SummaryStep = ({
             </span>
           </div>
 
-          <button type="button" className="svd-primary svd-full" onClick={onLaunch} disabled={launching}>
+          <p className="svd-delay-note">Rapport vérifié par notre équipe puis envoyé par e-mail sous 24 heures ouvrées après la commande.</p>
+
+          <fieldset className="svd-consents" disabled={launching}>
+            <legend className="svd-summary-label">Avant de valider</legend>
+            {CONSENT_KEYS.map((key) => (
+              <label key={key} className="svd-consent">
+                <input
+                  type="checkbox"
+                  checked={consents[key]}
+                  onChange={(event) => setConsents((previous) => ({ ...previous, [key]: event.target.checked }))}
+                />
+                <span>
+                  {key === "photos" && (
+                    <>J’accepte que mes photos et les informations sur ma peau, qui peuvent révéler des éléments liés à ma santé, soient traitées pour réaliser mon analyse, comme décrit dans la <LegalLink path="confidentialite">politique de confidentialité</LegalLink>.</>
+                  )}
+                  {key === "cgv" && (
+                    <>J’ai lu et j’accepte les <LegalLink path="cgv">conditions générales de vente</LegalLink>.</>
+                  )}
+                  {key === "execution" && (
+                    <>Je demande l’exécution immédiate du service et je reconnais perdre mon droit de rétractation une fois mon rapport livré.</>
+                  )}
+                  {key === "majorite" && <>J’ai 18 ans ou plus.</>}
+                </span>
+              </label>
+            ))}
+          </fieldset>
+
+          <button type="button" className="svd-primary svd-full" onClick={onLaunch} disabled={launching || !allConsentsGiven} aria-busy={launching}>
             {launching ? (
               <><Loader2 className="svd-spinner" aria-hidden="true" /> {launchStage === "session" ? "Préparation…" : launchStage === "photos" ? "Envoi des photos…" : launchStage === "checking" ? "Vérification de vos photos…" : "Redirection vers le paiement…"}</>
             ) : finalPrice === 0 ? (
@@ -225,6 +268,7 @@ export const SummaryStep = ({
               `Payer ${formatEuros(finalPrice)} et lancer mon analyse`
             )}
           </button>
+          {!allConsentsGiven && !launching && <p className="svd-secure-note">Cochez les quatre cases pour continuer.</p>}
           {finalPrice > 0 && <p className="svd-secure-note">Paiement sécurisé par Stripe. Votre analyse démarre dès la confirmation du paiement.</p>}
         </div>
       )}
