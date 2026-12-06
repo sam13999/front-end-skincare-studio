@@ -40,7 +40,8 @@ const formatDate = (iso?: string) => {
 
 export const CarteCadeau = () => {
   const { locked } = useDiagnostic();
-  const [offer, setOffer] = useState<Offer>("analyse");
+  const [params] = useSearchParams();
+  const [offer, setOffer] = useState<Offer>(params.get("offre") === "suivi" ? "suivi" : "analyse");
   const [email, setEmail] = useState("");
   const [promoInput, setPromoInput] = useState("");
   const [promo, setPromo] = useState<PromoCheckResponse | null>(null);

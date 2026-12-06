@@ -251,3 +251,7 @@
 .sv-gift-hero { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 12px; border: 1px solid var(--sv-terra); border-radius: 6px; color: var(--sv-terra-dark); font-size: 16px; text-decoration: none; }
 .sv-gift-hero svg { width: 18px; height: 18px; }
 .sv-gift-hero:hover { background: var(--sv-terra-pale); }
+.sv-header-gift { display: flex; align-items: center; gap: 6px; margin-left: auto; margin-right: 6px; padding: 8px 12px; border: 1px solid rgba(160, 90, 69, .4); border-radius: 999px; color: var(--sv-terra-dark); font-size: 14px; text-decoration: none; }
+.sv-header-gift svg { width: 16px; height: 16px; }
+.sv-plan-gift { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 12px; color: var(--sv-terra-dark); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+.sv-plan-gift svg { width: 16px; height: 16px; }
