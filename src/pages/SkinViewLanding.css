@@ -241,3 +241,10 @@
 @media (prefers-reduced-motion: reduce) {
   .sv-page *, .sv-page *::before, .sv-page *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+.sv-gift { margin-top: 26px; padding: 24px 20px; border: 1px dashed rgba(160, 90, 69, .45); border-radius: 10px; background: var(--sv-paper); text-align: center; }
+.sv-gift-kicker { margin: 0 0 6px; color: var(--sv-terra); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.sv-gift h3 { margin: 0; font-size: 22px; }
+.sv-gift > p:not(.sv-gift-kicker) { margin: 10px 0 0; color: var(--sv-body); font-size: 15px; line-height: 1.5; }
+.sv-btn-outline { border: 1px solid var(--sv-terra); background: transparent; color: var(--sv-terra-dark); }
+.sv-btn-outline:hover { background: var(--sv-terra-pale); }

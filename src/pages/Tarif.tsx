@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import PageShell from "@/components/PageShell";
 import { ReportCta } from "@/components/ReportCta";
 
@@ -15,8 +16,8 @@ const included = [
 const Tarif = () => {
   return (
     <PageShell
-      title="Tarif — Analyse de peau et routine personnalisée SkinView 49 €"
-      description="Analyse de peau et routine skincare personnalisée à 49 €. Rapport détaillé, produits, actifs et conseils d'application inclus."
+      title="Tarifs — Analyse SkinView 39 €, SkinView Suivi 59 €"
+      description="Analyse de peau et routine skincare personnalisée : 39 €, ou 59 € avec le suivi à 6 mois. Rapport détaillé, produits, actifs et conseils d'application inclus."
     >
       <section className="pt-20 pb-12 md:pt-28 md:pb-16">
         <div className="max-w-3xl mx-auto px-6 text-center">
@@ -24,7 +25,7 @@ const Tarif = () => {
           <h1 className="font-serif text-foreground text-4xl md:text-5xl lg:text-6xl leading-[1.1] mt-5 mb-8">
             Analyse et routine personnalisée SkinView
             <br />
-            <span className="italic">49 €.</span>
+            <span className="italic">dès 39 €.</span>
           </h1>
           <div className="gold-separator w-16 mx-auto" />
         </div>
@@ -37,11 +38,14 @@ const Tarif = () => {
 
             <div className="text-center mb-8">
               <div className="font-sans text-[10px] tracking-[0.3em] uppercase text-gold mb-3">
-                Standard
+                Analyse SkinView
               </div>
-              <div className="font-serif text-foreground text-6xl md:text-7xl mb-2">49 €</div>
+              <div className="font-serif text-foreground text-6xl md:text-7xl mb-2">39 €</div>
               <p className="font-sans text-warm text-xs tracking-wide">
                 Paiement unique. Prix visible dès le départ.
+              </p>
+              <p className="font-sans text-foreground/85 text-sm mt-5">
+                SkinView Suivi : <strong>59 €</strong>, avec un second bilan et un comparatif avant / après dans les 6 mois.
               </p>
             </div>
 
@@ -59,6 +63,9 @@ const Tarif = () => {
             <div className="flex justify-center">
               <ReportCta showNote />
             </div>
+            <p className="text-center mt-6">
+              <Link to="/carte-cadeau" className="font-sans text-sm underline underline-offset-4">Offrir SkinView en carte cadeau</Link>
+            </p>
           </div>
 
         </div>

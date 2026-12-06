@@ -13,6 +13,7 @@ import Tarif from "./pages/Tarif.tsx";
 import { Cgv, Confidentialite, MentionsLegales } from "./pages/Legal.tsx";
 import AdminPage from "./pages/Admin.tsx";
 import { PaiementAnnule, PaiementConfirme } from "./pages/Paiement.tsx";
+import { CarteCadeau, CarteCadeauMerci } from "./pages/CarteCadeau.tsx";
 import RoutineTiktok from "./pages/seo/RoutineTiktok.tsx";
 import TropDeProduits from "./pages/seo/TropDeProduits.tsx";
 import RoutineNeFonctionnePas from "./pages/seo/RoutineNeFonctionnePas.tsx";
@@ -55,6 +56,8 @@ const App = () => (
             <Route path="/mentions-legales" element={<MentionsLegales />} />
             <Route path="/cgv" element={<Cgv />} />
             <Route path="/confidentialite" element={<Confidentialite />} />
+            <Route path="/carte-cadeau" element={<CarteCadeau />} />
+            <Route path="/carte-cadeau/merci" element={<CarteCadeauMerci />} />
             <Route path="/paiement-confirme" element={<PaiementConfirme />} />
             <Route path="/paiement-annule" element={<PaiementAnnule />} />
             <Route path="/routine-skincare-tiktok" element={<RoutineTiktok />} />

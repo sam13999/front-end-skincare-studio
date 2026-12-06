@@ -123,8 +123,8 @@ const cgv: Section[] = [
     blocks: [
       "Les prix sont indiqués en euros, toutes taxes comprises (TVA non applicable, article 293 B du CGI).",
       ["Analyse SkinView : 39 €", "SkinView Suivi : 59 €"],
-      "Prix de lancement : 29,25 € (Analyse) et 44,25 € (Suivi) pour toute commande passée jusqu'au 31 décembre 2026 à 23 h 59 (heure de Paris). Le prix applicable est celui affiché au moment de la validation de la commande.",
-      "Les codes promotionnels se saisissent lors de la commande. Un seul code par commande ; les codes ne se cumulent pas entre eux.",
+      "Le prix applicable est celui affiché au moment de la validation de la commande.",
+      "Des codes promotionnels peuvent être proposés ponctuellement, pour une durée et dans des conditions précisées lors de leur diffusion. Ils se saisissent lors de la commande. Un seul code par commande ; les codes ne se cumulent pas entre eux.",
     ],
   },
   {
@@ -169,7 +169,7 @@ const cgv: Section[] = [
     title: "10. Carte cadeau",
     blocks: [[
       "La carte cadeau permet d'offrir une Analyse SkinView ou un SkinView Suivi. Elle s'achète sur skinview.fr, au prix en vigueur au jour de l'achat, et donne droit à la prestation choisie même si son prix a changé au moment de l'utilisation.",
-      "Elle est envoyée par e-mail à l'acheteuse, sous la forme d'un code à usage unique.",
+      "Elle est envoyée par e-mail à l'acheteuse, sous la forme d'un code à usage unique, valable uniquement pour l'offre achetée (Analyse SkinView ou SkinView Suivi). Le code se saisit dans le champ « Code promo » au moment de la commande.",
       "Elle est valable 6 mois à compter de la date d'achat. Passé ce délai, elle ne peut plus être utilisée.",
       "Elle peut être offerte à la personne de votre choix. La bénéficiaire doit avoir 18 ans ou plus ; en utilisant le code, elle accepte les présentes conditions et donne les consentements prévus pour ses photos.",
       "L'acheteuse peut se rétracter dans les 14 jours suivant l'achat, tant que le code n'a pas été utilisé ; elle est alors remboursée intégralement. Au-delà, la carte n'est ni remboursable ni échangeable contre de l'argent.",

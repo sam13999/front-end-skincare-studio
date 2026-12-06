@@ -268,3 +268,31 @@ export async function joinWaitlist(email: string, source = "site"): Promise<void
     throw new Error(body?.detail?.message || "Une erreur est survenue. Merci de réessayer.");
   }
 }
+
+export interface GiftResponse {
+  status: "paid" | "pending";
+  code?: string;
+  offer?: Offer;
+  label?: string;
+  expires_on?: string;
+  email?: string | null;
+  emailed?: boolean;
+}
+
+/** Carte cadeau : ouvre le paiement Stripe pour offrir une analyse. */
+export function startGiftCheckout(offer: Offer, email: string, promoCode?: string | null): Promise<{ checkout_url: string }> {
+  return paymentFetch<{ checkout_url: string }>("/v1/gift/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ offer, email, promo_code: promoCode || null }),
+  });
+}
+
+/** Carte cadeau : vérifie le paiement au retour de Stripe et récupère le code. */
+export function confirmGift(checkoutSessionId: string): Promise<GiftResponse> {
+  return paymentFetch<GiftResponse>("/v1/gift/confirm", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ checkout_session_id: checkoutSessionId }),
+  });
+}

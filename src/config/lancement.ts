@@ -6,8 +6,11 @@
 //          « Commencer mon analyse » ouvrent la liste d'attente.
 //  false = SITE OUVERT : tout le monde peut lancer son analyse.
 //
-//  Le jour du lancement : remplacer true par false, c'est tout.
-export const SITE_EN_PRELANCEMENT = true;
+//  Ouverture automatique le 10 décembre 2026 à minuit (heure de Paris) :
+//  les boutons « Commencer mon analyse » et la carte cadeau s'ouvrent seuls.
+//  Pour ouvrir plus tôt : remplacer la ligne par  export const SITE_EN_PRELANCEMENT = false;
+export const DATE_OUVERTURE = new Date("2026-12-10T00:00:00+01:00");
+export const SITE_EN_PRELANCEMENT = Date.now() < DATE_OUVERTURE.getTime();
 
 // Titre affiché dans la fenêtre d'attente.
 export const MESSAGE_OUVERTURE = "Ouverture avant Noël";
