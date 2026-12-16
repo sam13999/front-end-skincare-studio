@@ -481,3 +481,16 @@ export const saveRouteEditor = (token: string, sessionId: string, routeId: strin
 }>(token, routeEditorPath(sessionId, routeId), {
   method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
 });
+
+export interface VisitTotals { views: number; visitors: number }
+export interface VisitsSummary {
+  today: VisitTotals;
+  last_7_days: VisitTotals;
+  last_30_days: VisitTotals;
+  series: Array<{ day: string; views: number; visitors: number }>;
+  top_pages: Array<{ name: string; views: number }>;
+  top_sources: Array<{ name: string; views: number }>;
+}
+
+export const fetchVisits = (token: string, days = 30) =>
+  adminFetch<VisitsSummary>(token, `/v1/admin/visits?days=${days}`, { cache: "no-store" });

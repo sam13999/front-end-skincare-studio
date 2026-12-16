@@ -25,6 +25,7 @@ import Actifs from "./pages/seo/Actifs.tsx";
 import { DiagnosticProvider } from "./context/DiagnosticContext.tsx";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { trackVisit } from "./lib/visits.ts";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,14 @@ const ScrollToTop = () => {
   return null;
 };
 
+const VisitTracker = () => {
+  const { pathname, search } = useLocation();
+  useEffect(() => {
+    trackVisit(pathname, search);
+  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -43,6 +52,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
+        <VisitTracker />
         <DiagnosticProvider>
           <Routes>
             <Route path="/" element={<SkinViewLanding />} />
